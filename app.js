@@ -10,7 +10,7 @@ if(NATIVE){for(const v of ['browser','device-best'])document.querySelector?.(`#e
 else fetch('api/health',{cache:'no-store'}).then(r=>{if(r.status===404){document.documentElement?.classList.add('no-server');useHostedMeeting();}}).catch(()=>{});
 // Without a server of its own (the phone app, static hosting) the meeting room is not hidden: its links open the
 // hosted app's meeting page instead (Render, the same app with its server), in the system browser on phones.
-const HOSTED_MEETING='https://telawa-exame.onrender.com/meet.html';
+const HOSTED_MEETING='https://telawa-exame-fvs8.onrender.com/meet.html';
 function useHostedMeeting(){
  for(const a of document.querySelectorAll?.('a[href="meet.html"]')||[]){
   a.href=HOSTED_MEETING;a.rel='noopener';

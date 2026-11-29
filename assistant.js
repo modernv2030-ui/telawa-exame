@@ -469,7 +469,7 @@ async function localTurn(text){
 // ---------- Conversation with the server ----------
 // The Android app and the static copies of the site have no server of their own, so they use the one on Render.
 const REMOTE_ASSISTANT=!!globalThis.Capacitor?.isNativePlatform?.()||/(?:^|\.)(?:netlify\.app|github\.io)$/.test(globalThis.location?.hostname||'');
-const ASSISTANT_API=REMOTE_ASSISTANT?'https://telawa-exame.onrender.com/api/assistant':'api/assistant';
+const ASSISTANT_API=REMOTE_ASSISTANT?'https://telawa-exame-fvs8.onrender.com/api/assistant':'api/assistant';
 // Claude answers only after the person turns it on, and only if the server has a key.
 let claudeOn=false;
 const claudeReady=()=>claudeOn&&!!status?.available&&!!status?.configured;

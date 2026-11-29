@@ -649,7 +649,7 @@ test('the sign-in description is served by GitHub Pages and lists every page tha
  const app=JSON.parse(fs.readFileSync('./oauth-client.json','utf8'));
  assert.match(fs.readFileSync('./llm.js','utf8'),new RegExp("HF_CLIENT='"+app.client_id.replace(/[.]/g,'\\.')+"'"));
  assert.equal(app.client_id,'https://modernv2030-ui.github.io/telawa-exame/oauth-client.json');assert.equal(app.token_endpoint_auth_method,'none');
- for(const page of ['https://modernv2030-ui.github.io/telawa-exame/','https://telawa-exame.onrender.com/','http://localhost/'])assert.ok(app.redirect_uris.includes(page));
+ for(const page of ['https://modernv2030-ui.github.io/telawa-exame/','https://telawa-exame-fvs8.onrender.com/','http://localhost/'])assert.ok(app.redirect_uris.includes(page));
 });
 test('the phone app signs in with a device code approved in the browser',async()=>{
  const m=new Map,localStorage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)};let polls=0,native,shown;
@@ -1049,6 +1049,6 @@ test('on-device audio keeps a quieter ending and splits long recitations at paus
 });
 test('without a server of its own the meeting links open the hosted meeting instead of disappearing',()=>{
  const src=fs.readFileSync(require.resolve('./app.js'),'utf8'),css=fs.readFileSync(require.resolve('./style.css'),'utf8');
- assert.match(src,/HOSTED_MEETING='https:\/\/telawa-exame\.onrender\.com\/meet\.html'/);assert.match(src,/if\(NATIVE\)useHostedMeeting\(\);/);
+ assert.match(src,/HOSTED_MEETING='https:\/\/telawa-exame-fvs8\.onrender\.com\/meet\.html'/);assert.match(src,/if\(NATIVE\)useHostedMeeting\(\);/);
  assert.match(css,/\.native:not\(\.hosted-meet\) \.meet-link/);assert.doesNotMatch(css,/\.native \.meet-link,\.native \.meet-btn/);
 });

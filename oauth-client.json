@@ -4,7 +4,7 @@
   "client_uri": "https://modernv2030-ui.github.io/telawa-exame/",
   "redirect_uris": [
     "https://modernv2030-ui.github.io/telawa-exame/",
-    "https://telawa-exame.onrender.com/",
+    "https://telawa-exame-fvs8.onrender.com/",
     "http://localhost/",
     "http://127.0.0.1/"
   ],

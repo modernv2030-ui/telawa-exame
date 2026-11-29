@@ -199,7 +199,7 @@ function recorderFor(s,has){
 
 // ---------- Record and upload buttons on every surah: they ask for the recorder's login first ----------
 // Where there is no server to save to (the listening site on GitHub), they open the online recording page instead.
-const ONLINE_PAGE='https://telawa-exame.onrender.com/recordings.html';
+const ONLINE_PAGE='https://telawa-exame-fvs8.onrender.com/recordings.html';
 let gateAction=null;
 function gateButtons(s){
  const box=document.createElement('div');box.className='rec-actions rec-gate-row';
