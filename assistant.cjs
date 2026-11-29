@@ -9,7 +9,7 @@ const number = (name, fallback) => { const n = Number(process.env[name]); return
 const PER_MINUTE = number('ASSISTANT_PER_MINUTE', 20), CLIENT_PER_MINUTE = number('ASSISTANT_CLIENT_PER_MINUTE', 10);
 const CLIENT_PER_DAY = number('ASSISTANT_CLIENT_PER_DAY', 60), PER_DAY = number('ASSISTANT_DAILY_LIMIT', 300);
 // The app's published sites and the Android app (Capacitor serves it from https://localhost).
-const SITES = new Set(['https://telawa-exame.onrender.com', 'https://telawa-exame.netlify.app', 'https://adelaziz2026.github.io', 'https://localhost',
+const SITES = new Set(['https://telawa-exame.onrender.com', 'https://telawa-exame.netlify.app', 'https://adelaziz2026.github.io', 'https://modernv2030-ui.github.io', 'https://localhost',
   ...String(process.env.ASSISTANT_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean)]);
 
 const SYSTEM = `You are the built-in assistant of «اختبار التلاوة», an Arabic web app for reviewing Quran recitation and memorisation. Users pick a surah and ayah (or a range), listen to a reciter, recite into the microphone, and get a word-by-word comparison with written notes on their mistakes.

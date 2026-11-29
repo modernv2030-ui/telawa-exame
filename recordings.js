@@ -5,7 +5,7 @@
 (()=>{
 const $=id=>document.getElementById(id);
 const native=!!globalThis.Capacitor?.isNativePlatform?.();
-const BASE=native?'https://adelaziz2026.github.io/telawa-exame/recordings/':'recordings/';
+const BASE=native?'https://modernv2030-ui.github.io/telawa-exame/recordings/':'recordings/';
 const ACCEPT='audio/*,.mp3,.m4a,.mp4,.aac,.wav,.ogg,.opus,.webm,.flac,.amr,.3gp';
 const EXTS=['webm','ogg','opus','m4a','mp4','aac','mp3','wav','flac','amr','3gp'];
 const MAX=95*1024*1024;

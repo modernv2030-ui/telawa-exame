@@ -285,7 +285,7 @@ test('surah recordings online: the website signs in with user and password, and 
   assert.equal((await fetch(base+'/api/recordings/36',{method:'PUT',headers:{...A,'content-type':'audio/mpeg'},body:'mp3-audio'})).status,200);
   assert.deepEqual(Object.keys(commits[head].files).sort(),['index.json','surah-036.mp3']);
   assert.equal((await (await fetch(base+'/recordings/index.json')).json()).surahs['36'].file,'surah-036.mp3');
-  const audio=await fetch(base+'/recordings/surah-036.mp3',{redirect:'manual'});assert.equal(audio.status,302);assert.equal(audio.headers.get('location'),`https://raw.githubusercontent.com/adelaziz2026/telawa-exame/${head}/recordings/surah-036.mp3`);
+  const audio=await fetch(base+'/recordings/surah-036.mp3',{redirect:'manual'});assert.equal(audio.status,302);assert.equal(audio.headers.get('location'),`https://raw.githubusercontent.com/modernv2030-ui/telawa-exame/${head}/recordings/surah-036.mp3`);
   assert.equal((await fetch(base+'/recordings/surah-001.mp3',{redirect:'manual'})).status,404);
   assert.equal((await fetch(base+'/api/recordings/publish',{method:'POST',headers:A})).status,200);
   assert.equal((await fetch(base+'/api/recordings/36',{method:'DELETE',headers:A})).status,200);assert.deepEqual(Object.keys(commits[head].files),['index.json']);
@@ -648,8 +648,8 @@ test('when GPU runs end the same question is answered by the slower CPU route',a
 test('the sign-in description is served by GitHub Pages and lists every page that signs in',()=>{
  const app=JSON.parse(fs.readFileSync('./oauth-client.json','utf8'));
  assert.match(fs.readFileSync('./llm.js','utf8'),new RegExp("HF_CLIENT='"+app.client_id.replace(/[.]/g,'\\.')+"'"));
- assert.equal(app.client_id,'https://adelaziz2026.github.io/telawa-exame/oauth-client.json');assert.equal(app.token_endpoint_auth_method,'none');
- for(const page of ['https://adelaziz2026.github.io/telawa-exame/','https://telawa-exame.onrender.com/','http://localhost/'])assert.ok(app.redirect_uris.includes(page));
+ assert.equal(app.client_id,'https://modernv2030-ui.github.io/telawa-exame/oauth-client.json');assert.equal(app.token_endpoint_auth_method,'none');
+ for(const page of ['https://modernv2030-ui.github.io/telawa-exame/','https://telawa-exame.onrender.com/','http://localhost/'])assert.ok(app.redirect_uris.includes(page));
 });
 test('the phone app signs in with a device code approved in the browser',async()=>{
  const m=new Map,localStorage={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)};let polls=0,native,shown;
@@ -1017,13 +1017,13 @@ test('assistant serves the app sites and phone app, refuses others, and stops at
  let calls=0;const s=await assistantServer({beta:{messages:{create:async()=>{calls++;return {content:[{type:'text',text:'نعم'}],stop_reason:'end_turn',model:'m'};}}}});
  const body={messages:[{role:'user',content:'س'}]};
  try{
-  for(const Origin of ['https://telawa-exame.netlify.app','https://adelaziz2026.github.io','https://localhost']){
+  for(const Origin of ['https://telawa-exame.netlify.app','https://adelaziz2026.github.io','https://modernv2030-ui.github.io','https://localhost']){
    const pre=await fetch(s.base+'/api/assistant',{method:'OPTIONS',headers:{Origin,'Access-Control-Request-Method':'POST'}});assert.equal(pre.status,204);assert.equal(pre.headers.get('access-control-allow-origin'),Origin);
    const r=await s.post(body,{Origin});assert.equal(r.status,200,Origin);assert.equal(r.headers.get('access-control-allow-origin'),Origin);
   }
   const other=await s.post(body,{Origin:'https://evil.example'});assert.equal(other.status,403);assert.equal(other.headers.get('access-control-allow-origin'),null);
   assert.equal((await fetch(s.base+'/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).status,403);
-  assert.equal(calls,3);
+  assert.equal(calls,4);
   assistant.resetLimits();let last;for(let i=0;i<11;i++)last=await s.post(body,{'CF-Connecting-IP':'203.0.113.9'});
   assert.equal(last.status,429);assert.equal((await last.json()).error,'rate_limited');
   assert.equal((await s.post(body,{'CF-Connecting-IP':'203.0.113.10'})).status,200);

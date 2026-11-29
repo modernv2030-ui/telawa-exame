@@ -1,9 +1,9 @@
 {
-  "client_id": "https://adelaziz2026.github.io/telawa-exame/oauth-client.json",
+  "client_id": "https://modernv2030-ui.github.io/telawa-exame/oauth-client.json",
   "client_name": "Ikhtibar Al-Tilawa",
-  "client_uri": "https://adelaziz2026.github.io/telawa-exame/",
+  "client_uri": "https://modernv2030-ui.github.io/telawa-exame/",
   "redirect_uris": [
-    "https://adelaziz2026.github.io/telawa-exame/",
+    "https://modernv2030-ui.github.io/telawa-exame/",
     "https://telawa-exame.onrender.com/",
     "http://localhost/",
     "http://127.0.0.1/"

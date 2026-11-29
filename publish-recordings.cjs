@@ -10,7 +10,7 @@ const {execFileSync} = require('node:child_process');
 const {FILE, readIndex} = require('./recordings.cjs');
 
 const source = process.env.RECORDINGS_DIR || path.join(__dirname, 'Taskeeeel');
-const repo = 'https://github.com/adelaziz2026/telawa-exame.git';
+const repo = 'https://github.com/modernv2030-ui/telawa-exame.git';
 const run = (cmd, args, cwd) => execFileSync(cmd, args, {cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
 
 const syncedFile = path.join(source, '.synced');

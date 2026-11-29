@@ -24,7 +24,7 @@ const FILE = new RegExp(`^(?:index\\.json|surah-(\\d{3})\\.(${EXTS.join('|')}))$
 const MAX_BYTES = 95 * 1024 * 1024; // GitHub refuses files of 100 MB or more
 // Online uploads are held in memory and sent to GitHub, so they are kept smaller (an hour at 64 kbps is about 30 MB).
 const ONLINE_MAX = 50 * 1024 * 1024;
-const REPO = process.env.RECORDINGS_REPO || 'adelaziz2026/telawa-exame', BRANCH = process.env.RECORDINGS_BRANCH || 'main';
+const REPO = process.env.RECORDINGS_REPO || 'modernv2030-ui/telawa-exame', BRANCH = process.env.RECORDINGS_BRANCH || 'main';
 const online = () => !!(process.env.RENDER && process.env.RECORDER_LOGIN && process.env.GITHUB_TOKEN);
 const sessions = new Map(), failures = [], lockouts = new Map();
 // Home Wi-Fi mode: a new 6-digit code is shown on this computer's screen at every start, and a phone must enter it with the
