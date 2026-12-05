@@ -1052,3 +1052,8 @@ test('without a server of its own the meeting links open the hosted meeting inst
  assert.match(src,/HOSTED_MEETING='https:\/\/telawa-exame-fvs8\.onrender\.com\/meet\.html'/);assert.match(src,/if\(NATIVE\)useHostedMeeting\(\);/);
  assert.match(css,/\.native:not\(\.hosted-meet\) \.meet-link/);assert.doesNotMatch(css,/\.native \.meet-link,\.native \.meet-btn/);
 });
+test('without a server of its own the page wakes the hosted server in the background',()=>{
+ const src=fs.readFileSync(require.resolve('./app.js'),'utf8');
+ assert.match(src,/fetch\(new URL\('api\/health',HOSTED_MEETING\),\{mode:'no-cors',cache:'no-store'\}\)/);
+ assert.equal(new URL('api/health','https://telawa-exame-fvs8.onrender.com/meet.html').href,'https://telawa-exame-fvs8.onrender.com/api/health');
+});

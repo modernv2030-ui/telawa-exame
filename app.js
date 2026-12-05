@@ -18,6 +18,10 @@ function useHostedMeeting(){
   if(NATIVE)a.onclick=e=>{e.preventDefault();location.href=HOSTED_MEETING;};else a.target='_blank';
  }
  document.documentElement?.classList.add('hosted-meet');
+ // The hosted server (free plan) sleeps after about 15 minutes and takes about a minute to wake. Wake it now, in the
+ // background, so the meeting and the assistant answer at once when the reader gets to them. Nothing is sent but
+ // the request itself, and an opaque reply is enough.
+ try{fetch(new URL('api/health',HOSTED_MEETING),{mode:'no-cors',cache:'no-store'}).catch(()=>{});}catch{}
 }
 if(NATIVE)useHostedMeeting();
 // Start-up guard: if anything stops the page from starting (for example an old cached file that no longer matches
