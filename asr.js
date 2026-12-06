@@ -7,15 +7,17 @@ const LIB='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
 // On ordinary readers (451 recordings by 57 non-professional readers, sobolev210/quran-recitation-errors) the word
 // error rate is 28.6% for «accurate» and 40.7% for «fast» (34.1% / 45.6% before the speech gate stopped rejecting
 // recitation with no silence around it). Fine-tuning whisper-base further on Tarteel.io and Tarteel app (tarteel-ai/tlog)
-// recordings never beat it on readers and reciters it had not seen (Training/asr). whisper-small, fine-tuned on Quran
-// recitation by deepdml (Apache-2.0), halves the errors: 14.9% vs 28.1% on 100 of those recordings in this pipeline,
-// false mistake flags on correctly read words 12.5% vs 25.4%; it is ~2.3× slower and ~550 MB, so it is «best», for computers.
+// recordings never beat it on readers and reciters it had not seen (Training/asr). whisper-small (deepdml, Apache-2.0,
+// fine-tuned on Quran recitation) fine-tuned further on the same checked recordings does: 13.6% vs 28.1% on 100 of those
+// recordings in this pipeline (deepdml's own: 14.9%), false mistake flags on correctly read words 10.7% vs 25.4%;
+// it is ~2.3× slower and ~550 MB, so it is «best», for computers.
 const MODELS={
  // whisper-base: fewer misheard words on quiet or noisy recordings (~160 MB).
  accurate:{id:'aaqibhabib/whisper-base-ar-quran-onnx',options:{}},
- // whisper-small (deepdml/whisper-small-ar-quran-mix-norm, exported for transformers.js 3.8.1): fp32 encoder, q8 decoder.
+ // whisper-small (deepdml/whisper-small-ar-quran-mix-norm + Training/asr fine-tune, exported for transformers.js 3.8.1):
+ // fp32 encoder, q8 decoder.
  // It writes without diacritics; compare.js removes them anyway.
- best:{id:'adel203047/whisper-small-ar-quran-onnx',options:{language:'arabic',task:'transcribe'},subfolder:''},  // its .onnx files are at the repo root
+ best:{id:'adel203047/whisper-small-ar-quran-onnx',options:{language:'arabic',task:'transcribe'},subfolder:'',revision:'5a46413f22381cc5db51fdf1552d633cf60c7fe7'},  // its .onnx files are at the repo root; the pinned commit is the fine-tuned model, and a new pin replaces older copies in the browser cache
  // whisper-tiny: faster and smaller (~63 MB), but mishears more.
  fast:{id:'Sharjeelbaig/whisper-tiny-ar-quran-onnx',options:{language:'arabic',task:'transcribe'}},
 };
@@ -30,7 +32,7 @@ function report(e){
 }
 function load(kind='accurate',onProgress){
  if(onProgress)progress=onProgress;
- return models[kind]??=import(LIB).then(({pipeline,env})=>{env.allowLocalModels=false;for(const k in files)delete files[k];return pipeline('automatic-speech-recognition',MODELS[kind].id,{dtype:{encoder_model:'fp32',decoder_model_merged:MODELS[kind].decoder||'q8'},subfolder:MODELS[kind].subfolder??'onnx',device:'wasm',progress_callback:report});}).then(asr=>{ready[kind]=true;return asr;}).catch(e=>{delete models[kind];throw e;});
+ return models[kind]??=import(LIB).then(({pipeline,env})=>{env.allowLocalModels=false;for(const k in files)delete files[k];return pipeline('automatic-speech-recognition',MODELS[kind].id,{dtype:{encoder_model:'fp32',decoder_model_merged:MODELS[kind].decoder||'q8'},subfolder:MODELS[kind].subfolder??'onnx',revision:MODELS[kind].revision??'main',device:'wasm',progress_callback:report});}).then(asr=>{ready[kind]=true;return asr;}).catch(e=>{delete models[kind];throw e;});
 }
 function loaded(kind){return kind?!!ready[kind]:Object.keys(ready).length>0;}
 function supported(){return !!(scope.navigator?.mediaDevices?.getUserMedia&&scope.MediaRecorder&&scope.OfflineAudioContext);}
