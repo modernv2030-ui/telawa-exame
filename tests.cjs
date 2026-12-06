@@ -901,7 +901,7 @@ test('ta marbuta read on as «ت» is the same word; a classifier saved by an ol
 });
 test('the most accurate on-device model is whisper-small with a quantized decoder',()=>{
  const ctx={};vm.runInNewContext(fs.readFileSync(require.resolve('./asr.js'),'utf8'),ctx);
- const M=ctx.DeviceASR.MODELS;assert.match(M.best.id,/whisper-small/);assert.notEqual(M.best.id,M.accurate.id);assert.equal(M.best.decoder,undefined);assert.equal(M.best.options.language,'arabic');
+ const M=ctx.DeviceASR.MODELS;assert.match(M.best.id,/whisper-small/);assert.notEqual(M.best.id,M.accurate.id);assert.equal(M.best.decoder,undefined);assert.equal(M.best.options.language,'arabic');assert.equal(M.best.gpu,true);assert.equal(M.accurate.gpu,undefined);
  assert.match(fs.readFileSync(require.resolve('./index.html'),'utf8'),/<option value="device-best">/);
 });
 test('the server answers /favicon.ico with the app icon',()=>withServer(async request=>{

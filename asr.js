@@ -17,7 +17,7 @@ const MODELS={
  // whisper-small (deepdml/whisper-small-ar-quran-mix-norm + Training/asr fine-tune, exported for transformers.js 3.8.1):
  // fp32 encoder, q8 decoder.
  // It writes without diacritics; compare.js removes them anyway.
- best:{id:'adel203047/whisper-small-ar-quran-onnx',options:{language:'arabic',task:'transcribe'},subfolder:'',revision:'5a46413f22381cc5db51fdf1552d633cf60c7fe7'},  // its .onnx files are at the repo root; the pinned commit is the fine-tuned model, and a new pin replaces older copies in the browser cache
+ best:{id:'adel203047/whisper-small-ar-quran-onnx',options:{language:'arabic',task:'transcribe'},subfolder:'',revision:'5a46413f22381cc5db51fdf1552d633cf60c7fe7',gpu:true},  // its .onnx files are at the repo root; the pinned commit is the fine-tuned model, and a new pin replaces older copies in the browser cache
  // whisper-tiny: faster and smaller (~63 MB), but mishears more.
  fast:{id:'Sharjeelbaig/whisper-tiny-ar-quran-onnx',options:{language:'arabic',task:'transcribe'}},
 };
@@ -30,9 +30,18 @@ function report(e){
  const all=Object.values(files),loaded=all.reduce((n,f)=>n+f.loaded,0),total=all.reduce((n,f)=>n+f.total,0);
  progress(Math.round(loaded/total*100),Math.round(total/1e6));
 }
+// The graphics card (WebGPU) runs the encoder, where most of the time goes: Ayat al-Kursi (61 s, Husary) took 26 s
+// instead of 86 s with the same text. The quantized decoder stays on WASM: on WebGPU it was far slower (over 4 minutes).
+async function gpu(){try{return !!(scope.navigator?.gpu&&await navigator.gpu.requestAdapter());}catch{return false;}}
 function load(kind='accurate',onProgress){
  if(onProgress)progress=onProgress;
- return models[kind]??=import(LIB).then(({pipeline,env})=>{env.allowLocalModels=false;for(const k in files)delete files[k];return pipeline('automatic-speech-recognition',MODELS[kind].id,{dtype:{encoder_model:'fp32',decoder_model_merged:MODELS[kind].decoder||'q8'},subfolder:MODELS[kind].subfolder??'onnx',revision:MODELS[kind].revision??'main',device:'wasm',progress_callback:report});}).then(asr=>{ready[kind]=true;return asr;}).catch(e=>{delete models[kind];throw e;});
+ const M=MODELS[kind];
+ return models[kind]??=import(LIB).then(async({pipeline,env})=>{
+  env.allowLocalModels=false;for(const k in files)delete files[k];
+  const make=device=>pipeline('automatic-speech-recognition',M.id,{dtype:{encoder_model:'fp32',decoder_model_merged:M.decoder||'q8'},subfolder:M.subfolder??'onnx',revision:M.revision??'main',device,progress_callback:report});
+  if(M.gpu&&await gpu())try{return await make({encoder_model:'webgpu',decoder_model_merged:'wasm'});}catch{}
+  return make('wasm');
+ }).then(asr=>{ready[kind]=true;return asr;}).catch(e=>{delete models[kind];throw e;});
 }
 function loaded(kind){return kind?!!ready[kind]:Object.keys(ready).length>0;}
 function supported(){return !!(scope.navigator?.mediaDevices?.getUserMedia&&scope.MediaRecorder&&scope.OfflineAudioContext);}
